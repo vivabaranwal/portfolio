@@ -37,7 +37,7 @@ const PROJECTS = [
     github: 'https://github.com/vivabaranwal/MediMindAI',
     linkLabel: 'View on GitHub →',
     badge: 'Built @ Staqo Internship',
-    inProgress: true,
+    inProgress: false,
   },
   {
     id: 4,
@@ -45,11 +45,11 @@ const PROJECTS = [
     tag: 'AI · Publishing · RAG',
     stack: ['FastAPI', 'PostgreSQL', 'RAG', 'LangGraph', 'Multi-Agent', 'Vector DB', 'Python'],
     description:
-      'Building a RAG-based, citation-aware multi-agent pipeline that transforms raw company reports into publication-ready business case studies modeled on Harvard Business School and MIT Sloan standards. What used to take weeks of manual research now takes minutes.',
-    github: 'https://github.com/vivabaranwal',
+      'A RAG-based, citation-aware multi-agent pipeline that transforms raw company reports into publication-ready business case studies modeled on Harvard Business School and MIT Sloan standards. What used to take weeks of manual research now takes minutes.',
+    github: 'https://github.com/vivabaranwal/AI_CaseStudy',
     linkLabel: 'View on GitHub →',
     badge: 'Built @ IFQM Internship',
-    inProgress: true,
+    inProgress: false,
   },
   {
     id: 5,
@@ -71,6 +71,30 @@ const PROJECTS = [
     description:
       'An AI-powered Q&A system that lets you interrogate global vaccination and disease trend data in plain English. Powered by DistilBERT for natural language understanding, it turns dense public health statistics into answers actual people can act on.',
     github: 'https://github.com/Viva03/Flairquest2',
+    linkLabel: 'View on GitHub →',
+    badge: null,
+    inProgress: false,
+  },
+  {
+    id: 7,
+    name: 'Telemetry Platform',
+    tag: 'Aerospace · Real-Time Systems',
+    stack: ['.NET 8', 'ASP.NET Core', 'SignalR', 'PostgreSQL', 'React'],
+    description:
+      'Aerospace components generate data faster than most systems can swallow it. This is a production-grade, high-throughput IoT telemetry pipeline and real-time dashboard engine built for component testing at HAL — streaming and analyzing live readings from hydraulic pumps, fuel flow regulators, and landing gear actuators, with anomaly detection running on top.',
+    github: 'https://github.com/vivabaranwal/TelemetryPlatform',
+    linkLabel: 'View on GitHub →',
+    badge: 'Built @ HAL Internship',
+    inProgress: false,
+  },
+  {
+    id: 8,
+    name: 'Event Registration Web App',
+    tag: 'Full-Stack · Web',
+    stack: ['ASP.NET Core MVC', 'C#', 'SQL'],
+    description:
+      'Built for college clubs drowning in spreadsheets and manual follow-ups. An event registration system with automated email confirmations, built on the Microsoft stack I picked up during my first internship and shipped for real campus use.',
+    github: 'https://github.com/Viva03/EventRegistration',
     linkLabel: 'View on GitHub →',
     badge: null,
     inProgress: false,
@@ -195,7 +219,7 @@ function ProjectCard({ project, index }) {
           </div>
 
           <motion.a
-            href={project.github || 'https://github.com/vivabaranwal'}
+            href={project.github}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.04 }}
@@ -226,7 +250,7 @@ function ProjectCard({ project, index }) {
             }}
           >
             <FiGithub />
-            View on GitHub →
+            {project.linkLabel}
           </motion.a>
         </div>
       </motion.div>

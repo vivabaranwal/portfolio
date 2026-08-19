@@ -22,20 +22,20 @@ const ACHIEVEMENTS = [
       "Handled venue coordination and logistics as SPOC for a large-scale tech event. Also coordinated SRM's Smart India Hackathon participation.",
   },
   {
-    title: '5 Internships — Brainvire (×2) · Staqo · IFQM · Founders Club',
+    title: '6 Internships — Brainvire (×2) · Staqo · IFQM · HAL · Founders Club',
     description:
-      'Shipped across Microsoft tech, RAG pipelines, healthcare AI, multi-agent publishing systems, and full-stack — all before finishing second year.',
+      'Shipped across Microsoft tech, RAG pipelines, healthcare AI, aerospace telemetry, multi-agent publishing systems, and full-stack — all before finishing third year.',
   },
   {
     type: 'certs',
     title: 'Certifications',
     certs: [
-      { name: 'Python for Data Science — NPTEL', link: '#' },
-      { name: 'Data Science Internship — Corizo (Wipro DICE verified)', link: '#' },
-      { name: 'Python & Personality Development — IIT Hyderabad (Enduro)', link: '#' },
-      { name: 'Data Science Hackathon — IIT Madras (Apr 2025)', link: '#' },
-      { name: 'Oracle Java SE 17 — In Progress', link: '#' },
-      { name: 'Gen AI & ML — IIT Kanpur E&ICT Academy — In Progress', link: '#' },
+      { name: 'Python for Data Science — NPTEL' },
+      { name: 'Data Science Internship — Corizo (Wipro DICE verified)' },
+      { name: 'Python & Personality Development — IIT Hyderabad (Enduro)' },
+      { name: 'Data Science Hackathon — IIT Madras (Apr 2025)' },
+      { name: 'Oracle Java SE 17 — In Progress' },
+      { name: 'Gen AI & ML — IIT Kanpur E&ICT Academy — In Progress' },
     ],
   },
 ]
@@ -150,9 +150,7 @@ export default function Achievements() {
                         className="cert-row"
                         style={{
                           display: 'flex',
-                          justifyContent: 'space-between',
                           alignItems: 'center',
-                          gap: '1rem',
                           padding: '0.5rem 0',
                           borderBottom: ci < item.certs.length - 1 ? '1px solid #1A1A1A' : 'none',
                         }}
@@ -165,36 +163,6 @@ export default function Achievements() {
                         }}>
                           {cert.name}
                         </span>
-                        <a
-                          href={cert.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="cert-btn"
-                          style={{
-                            border: '1px solid #F5A623',
-                            color: '#F5A623',
-                            background: 'transparent',
-                            borderRadius: '20px',
-                            padding: '4px 12px',
-                            fontSize: '0.75rem',
-                            cursor: 'pointer',
-                            fontFamily: 'Inter, sans-serif',
-                            whiteSpace: 'nowrap',
-                            textDecoration: 'none',
-                            transition: 'background 0.2s ease, color 0.2s ease',
-                            flexShrink: 0,
-                          }}
-                          onMouseEnter={e => {
-                            e.currentTarget.style.background = '#F5A623'
-                            e.currentTarget.style.color = '#000'
-                          }}
-                          onMouseLeave={e => {
-                            e.currentTarget.style.background = 'transparent'
-                            e.currentTarget.style.color = '#F5A623'
-                          }}
-                        >
-                          View Certificate →
-                        </a>
                       </div>
                     ))}
                   </div>
@@ -236,9 +204,6 @@ export default function Achievements() {
             flex-direction: column !important;
             align-items: flex-start !important;
             gap: 0.4rem !important;
-          }
-          .cert-btn {
-            font-size: 0.7rem !important;
           }
         }
       `}</style>

@@ -88,8 +88,8 @@ export default function PortfolioIntro() {
             maxWidth: '560px',
           }}
         >
-          I&apos;m a second-year CS student at SRMIST who&apos;s already shipped AI products across
-          three internships — in legal tech, healthcare, and enterprise automation. One pipeline I
+          I&apos;m a third-year CS student at SRMIST who&apos;s already shipped AI products across
+          five internships — in legal tech, healthcare, aerospace, and enterprise automation. One pipeline I
           built cut a 2–3 week manual process down to under 30 minutes. I don&apos;t wait to be
           given problems. I find them, build for them, and iterate until they&apos;re solved.
         </p>

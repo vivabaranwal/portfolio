@@ -4,7 +4,7 @@ import { useRef } from 'react'
 const BULLETS = [
   'B.Tech Computer Science @ SRMIST, Chennai (2024–2028)',
   "Technical Lead, Founders Club SRM — mentored 86 students across 17 teams",
-  'Shipped AI products across 3 internships in 1 year',
+  'Shipped AI products across 5 internships',
   '3rd place at MozoHack by SRMKZILLA (Apr 2026)',
   'Obsessed with the gap between "working demo" and "real product"',
   'I don\'t just write code — I own problems end to end.',
