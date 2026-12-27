@@ -15,7 +15,7 @@ export default function DesktopIcons() {
         </a>
       ))}
       <style>{`
-        .desk-icons { position: fixed; left: 16px; top: 64px; z-index: 5; display: flex; flex-direction: column; gap: 12px; }
+        .desk-icons { position: fixed; left: 16px; top: 76px; z-index: 5; display: flex; flex-direction: column; gap: 12px; }
         .desk-icons a { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 88px; padding: 6px 4px;
           color: var(--text); text-decoration: none; border: 1px dashed transparent; border-radius: 4px; text-align: center; }
         .desk-icons a span { font-size: 14px; line-height: 1.2; padding: 1px 4px; }

@@ -80,6 +80,7 @@ export default function App() {
             [data-theme='night'] .desktop.wp-dots, [data-theme='night'] .desktop.wp-plain { background-image: none; }
             .skip { position: absolute; left: -9999px; }
             .skip:focus { left: 8px; top: 8px; z-index: 200; background: var(--window); padding: 8px 12px; border: 1px solid var(--line); }
+            @media (min-width: 861px) { .desktop { padding-top: 56px; min-height: 100vh; } }
             @media (min-width: 1181px) { .desktop { padding-left: 112px; } }
           `}</style>
         </WindowsContext.Provider>
