@@ -30,7 +30,7 @@ export default function BootScreen() {
   return (
     <div className="boot" role="status" aria-live="polite" onClick={() => setShow(false)}>
       <div className="boot-inner">
-        <p className="pixel" style={{ fontSize: 18 }}>waking up VIVA OS…</p>
+        <p className="pixel" style={{ fontSize: 18 }}>waking up viva.exe…</p>
         <div className="boot-hearts" aria-hidden="true">
           {Array.from({ length: HEARTS }, (_, i) => <PixelIcon key={i} name={i < filled ? 'heart' : 'heartEmpty'} size={28} />)}
         </div>

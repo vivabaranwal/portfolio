@@ -21,7 +21,7 @@ function StartMenu({ onClose }) {
   }, [onClose])
   return (
     <div ref={ref} className="win start-menu" role="menu" aria-label="Start menu">
-      <div className="start-side pixel" aria-hidden="true">VIVA OS</div>
+      <div className="start-side pixel" aria-hidden="true">viva.exe</div>
       <ul>
         {SECTIONS.map(s => (
           <li key={s.id}>

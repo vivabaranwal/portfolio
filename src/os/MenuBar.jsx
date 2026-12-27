@@ -10,7 +10,7 @@ export default function MenuBar({ active }) {
   return (
     <nav aria-label="Sections" className="menubar">
       <a href="#home" className="pixel brand" onClick={() => play('click')}>
-        <PixelIcon name="heart" size={18} /> VIVA OS
+        <PixelIcon name="heart" size={18} /> viva.exe
       </a>
       <ul className="menu-links">
         {SECTIONS.map(s => (

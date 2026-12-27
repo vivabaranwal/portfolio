@@ -1,4 +1,4 @@
-# VIVA OS — portfolio of Viva Baranwal
+# viva.exe — portfolio of Viva Baranwal
 
 My portfolio, dressed as a small retro computer: classy first, playful second.
 Two themes (Rose Paper by day, Midnight Silk by night), pixel icons, window chrome,

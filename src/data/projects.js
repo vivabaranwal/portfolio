@@ -1,4 +1,4 @@
-// Content source: Vivi's VIVA OS brief, section 8 (27 Dec 2026).
+// Content source: Vivi's portfolio brief, section 8 (27 Dec 2026).
 // "problem" lines come from the repo's original project text.
 
 export const PROJECTS = [
