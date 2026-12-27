@@ -85,7 +85,7 @@ export default function MediaPlayer() {
       )}
       <style>{`
         .mp { position: relative; }
-        .mp-pop { position: absolute; right: 0; bottom: 48px; width: 220px; }
+        .mp-pop { position: absolute; right: 0; top: 48px; width: 220px; }
         .mp-pop ul { list-style: none; padding: 8px; }
         .mp-track { display: flex; gap: 10px; width: 100%; padding: 6px 8px; background: none; border: 0; color: var(--text); text-align: left; border-radius: 3px; }
         .mp-track:hover, .mp-track[aria-pressed='true'] { background: var(--titlebar); color: var(--titlebar-text); }

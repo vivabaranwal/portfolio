@@ -78,9 +78,9 @@ export default function Taskbar({ active }) {
         <Clock />
       </div>
       <style>{`
-        .taskbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; gap: 8px;
-          height: 56px; padding: 6px 8px; background: var(--window); border-top: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--bevel-hi); }
-        [data-theme='night'] .taskbar { background: rgba(18,26,69,.94); backdrop-filter: blur(8px); border-top-color: var(--silver); }
+        .taskbar { position: fixed; left: 0; right: 0; top: 0; z-index: 60; display: flex; align-items: center; gap: 8px;
+          height: 56px; padding: 6px 8px; background: var(--window); border-bottom: 1px solid var(--line); box-shadow: inset 0 -1px 0 var(--bevel-lo); }
+        [data-theme='night'] .taskbar { background: rgba(18,26,69,.94); backdrop-filter: blur(8px); border-bottom-color: var(--silver); }
         .taskbar .start { min-height: 40px; padding: 4px 12px; }
         .tasks { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
         .task { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px;
@@ -90,14 +90,16 @@ export default function Taskbar({ active }) {
         .task.min { opacity: .65; }
         .tray { margin-left: auto; display: flex; align-items: center; gap: 4px; padding-left: 8px; border-left: 1px solid var(--line-soft); }
         .dock { display: none; }
-        .start-menu { position: fixed; left: 8px; bottom: 62px; z-index: 70; display: flex; width: 260px; }
-        .start-side { writing-mode: vertical-rl; transform: rotate(180deg); padding: 12px 6px; background: var(--accent); color: var(--accent-contrast); font-size: 16px; letter-spacing: .1em; }
+        .start-menu { position: fixed; left: 8px; top: 62px; z-index: 70; display: flex; width: 260px; }
+        .start-side { writing-mode: vertical-rl; padding: 12px 6px; background: var(--accent); color: var(--accent-contrast); font-size: 16px; letter-spacing: .1em; }
         .start-menu ul { list-style: none; flex: 1; padding: 6px; }
         .start-menu button, .start-menu a { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; background: none; border: 0; color: var(--text); text-decoration: none; text-align: left; font-size: 16px; border-radius: 3px; }
         .start-menu button:hover, .start-menu a:hover, .start-menu button:focus-visible { background: var(--titlebar); color: var(--titlebar-text); }
         @media (max-width: 1279px) { .task-label { display: none; } }
         @media (max-width: 860px) {
-          .taskbar { height: 64px; justify-content: space-between; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+          .taskbar { top: auto; bottom: 0; height: 64px; justify-content: space-between; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+            border-bottom: 0; border-top: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--bevel-hi); }
+          [data-theme='night'] .taskbar { border-top-color: var(--silver); }
           .taskbar .start, .tasks, .tray .pixel, .tray-theme, .tray-media { display: none; }
           .dock { display: flex; flex: 1; justify-content: space-around; }
           .dock button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; background: none; border: 0; }

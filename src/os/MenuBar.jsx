@@ -32,6 +32,7 @@ export default function MenuBar({ active }) {
         [data-theme='night'] .menu-links a[aria-current] { box-shadow: inset 0 -2px 0 var(--gold); background: transparent; color: var(--text); }
         .menu-mobile-toggle { margin-left: auto; display: none; }
         @media (max-width: 860px) { .menu-links { display: none; } .menu-mobile-toggle { display: block; } }
+        @media (min-width: 861px) { .menubar { display: none; } }
       `}</style>
     </nav>
   )

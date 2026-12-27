@@ -32,7 +32,7 @@ export default function Window({ id, title, icon = 'heart', children, className 
         <button type="button" className="btn" onClick={() => wm.reveal(id)}>
           <PixelIcon name={icon} size={18} /> Reopen {section?.file ?? title}
         </button>
-        <style>{`.win-closed { max-width: 1080px; margin: 0 auto; padding: 16px; display: flex; justify-content: center; scroll-margin-top: 56px; }`}</style>
+        <style>{`.win-closed { max-width: 1080px; margin: 0 auto; padding: 16px; display: flex; justify-content: center; scroll-margin-top: 68px; }`}</style>
       </div>
     )
   }
@@ -64,7 +64,7 @@ export default function Window({ id, title, icon = 'heart', children, className 
         </div>
       </header>
       {!st.min && <div className={bodyClass}>{children}</div>}
-      <style>{`.sec-win { position: relative; z-index: 2; scroll-margin-top: 56px; } .sec-win:focus-within { box-shadow: 4px 4px 0 var(--shadow), 0 0 48px var(--glow); }`}</style>
+      <style>{`.sec-win { position: relative; z-index: 2; scroll-margin-top: 68px; } .sec-win:focus-within { box-shadow: 4px 4px 0 var(--shadow), 0 0 48px var(--glow); }`}</style>
     </motion.section>
   )
 }
