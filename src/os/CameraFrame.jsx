@@ -1,5 +1,5 @@
 // An original decorated compact camera, drawn in SVG + CSS, used as a photo frame.
-export default function CameraFrame({ src, alt, objectPosition = '50% 78%', zoom = 1.9, fit = 'cover' }) {
+export default function CameraFrame({ src, alt, objectPosition = '50% 50%', zoom = 1, fit = 'cover', width = 640, height = 480 }) {
   return (
     <figure className="cam">
       <div className="cam-body">
@@ -9,7 +9,7 @@ export default function CameraFrame({ src, alt, objectPosition = '50% 78%', zoom
         </div>
         <div className="cam-row">
           <div className="cam-screen">
-            <img src={src} alt={alt} width="433" height="577" loading="eager" decoding="async"
+            <img src={src} alt={alt} width={width} height={height} loading="eager" decoding="async"
               style={{ objectFit: fit, objectPosition, transform: `scale(${zoom})`, transformOrigin: objectPosition }} />
             <span className="cam-rec pixel" aria-hidden="true">● REC</span>
           </div>

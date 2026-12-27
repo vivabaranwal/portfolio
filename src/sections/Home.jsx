@@ -5,7 +5,7 @@ import PixelIcon from '../os/PixelIcon'
 import { Washi, CutOut } from '../os/Stickers'
 import { PROFILE } from '../data/profile'
 import { useSound } from '../hooks/useSound'
-import photo from '../assets/photo1.webp'
+import photo from '../assets/photo-home.webp'
 
 export default function Home() {
   const { play } = useSound()
@@ -26,7 +26,7 @@ export default function Home() {
         </div>
         <div className="home-photo">
           <Washi style={{ top: -6, right: 40, transform: 'rotate(8deg)', zIndex: 2 }} />
-          <CameraFrame src={photo} alt="Viva Baranwal smiling, arms folded" />
+          <CameraFrame src={photo} alt="Viva Baranwal smiling and giving a thumbs-up, in a white shirt in front of a green-lined wall" />
           <div className="home-mascot"><Mascot size={56} /></div>
         </div>
       </Window>

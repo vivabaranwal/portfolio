@@ -9,7 +9,7 @@ export default function ShutDown() {
       <div className="shutdown-inner">
         <p className="pixel muted">VIVA OS is shutting down…</p>
         <h2 className="serif shutdown-h">It's now safe to say <em>hello</em></h2>
-        <div className="shutdown-photo"><CameraFrame src={photo2} alt="Viva Baranwal in sunglasses, casual photo" fit="contain" zoom={1.9} objectPosition="55% 45%" /></div>
+        <div className="shutdown-photo"><CameraFrame src={photo2} alt="Viva Baranwal in sunglasses, casual photo" fit="contain" zoom={1.9} objectPosition="55% 45%" width={433} height={577} /></div>
         <button type="button" className="btn btn-primary" onClick={() => { play('open'); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>↻ Restart</button>
         <p className="muted" style={{ fontSize: 14 }}>© 2026 Viva Baranwal</p>
       </div>
