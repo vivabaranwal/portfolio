@@ -36,12 +36,12 @@ export default function ContextMenu({ wallpaper, setWallpaper }) {
         <div ref={ref} className="win ctx" role="menu" style={{ left: pos.x, top: pos.y }}>
           <button type="button" role="menuitem" onClick={pick(() => setWallpaper(WALLPAPERS[(WALLPAPERS.indexOf(wallpaper) + 1) % WALLPAPERS.length]))}>Change wallpaper</button>
           <button type="button" role="menuitem" onClick={pick(toggleMute)}>{muted ? 'Unmute' : 'Mute'}</button>
-          <button type="button" role="menuitem" onClick={pick(() => setAbout(true))}>About VIVA OS</button>
+          <button type="button" role="menuitem" onClick={pick(() => setAbout(true))}>About viva.exe</button>
         </div>
       )}
       {about && (
-        <Dialog title="About VIVA OS" icon="computer" onClose={() => setAbout(false)} width={400}>
-          <p className="serif" style={{ fontSize: 26, marginBottom: 8 }}>VIVA OS <em>1.0</em></p>
+        <Dialog title="About viva.exe" icon="computer" onClose={() => setAbout(false)} width={400}>
+          <p className="serif" style={{ fontSize: 26, marginBottom: 8 }}>viva.exe <em>1.0</em></p>
           <p>Viva Baranwal's portfolio, made with React, Vite, Tailwind and Framer Motion. Every icon, sound and sticker is drawn or generated in code.</p>
         </Dialog>
       )}

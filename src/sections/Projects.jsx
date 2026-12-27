@@ -86,7 +86,7 @@ export default function Projects() {
             ))}
           </ul>
         </div>
-        <div className="statusline pixel muted" aria-hidden="true"><span>{PROJECTS.length} object(s)</span><span>VIVA OS</span></div>
+        <div className="statusline pixel muted" aria-hidden="true"><span>{PROJECTS.length} object(s)</span><span>viva.exe</span></div>
       </Window>
       {open && (
         <Dialog title={`${open.p.name}.txt`} icon="note" origin={open.origin} onClose={() => setOpen(null)} label={open.p.name}>
