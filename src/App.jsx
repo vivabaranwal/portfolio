@@ -1,89 +1,47 @@
-import { useState, useEffect, createContext, useContext, useRef } from 'react'
-import './index.css'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import PortfolioIntro from './components/PortfolioIntro'
-import About from './components/About'
-import Projects from './components/Projects'
-import Experience from './components/Experience'
-import Achievements from './components/Achievements'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-
-export const ThemeContext = createContext(null)
-
-export function useTheme() {
-  return useContext(ThemeContext)
-}
+import { useEffect, useState } from 'react'
+import { SoundContext, useSoundEngine } from './hooks/useSound'
+import { ThemeContext, useThemeEngine } from './hooks/useTheme'
+import BootScreen from './os/BootScreen'
+import MenuBar from './os/MenuBar'
+import Taskbar from './os/Taskbar'
+import DesktopIcons from './os/DesktopIcons'
+import NightSky from './os/NightSky'
+import { StickerStyles } from './os/Stickers'
+import Home from './sections/Home'
 
 export default function App() {
-  const [theme, setTheme] = useState('dark')
-  const [activeSection, setActiveSection] = useState('hero')
+  const sound = useSoundEngine()
+  const themeApi = useThemeEngine(sound.play)
+  const [active] = useState('home')
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light')
-    document.body.style.backgroundColor = theme === 'dark' ? '#000000' : '#F5F5F0'
-  }, [theme])
-
-  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
-
-  // Section refs for IntersectionObserver
-  const sectionRefs = {
-    hero: useRef(null),
-    about: useRef(null),
-    projects: useRef(null),
-    experience: useRef(null),
-    achievements: useRef(null),
-    contact: useRef(null),
-  }
-
-  useEffect(() => {
-    const observers = []
-    Object.entries(sectionRefs).forEach(([id, ref]) => {
-      if (!ref.current) return
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveSection(id) },
-        { threshold: 0.3 }
-      )
-      obs.observe(ref.current)
-      observers.push(obs)
-    })
-    return () => observers.forEach(o => o.disconnect())
+    const title = document.title
+    const onVis = () => { document.title = document.hidden ? 'come back ♡' : title }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
   }, [])
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-        <Navbar activeSection={activeSection} />
-
-        <section id="hero" ref={sectionRefs.hero}>
-          <Hero />
-        </section>
-
-        <PortfolioIntro />
-
-        <section id="about" ref={sectionRefs.about}>
-          <About />
-        </section>
-
-        <section id="projects" ref={sectionRefs.projects}>
-          <Projects />
-        </section>
-
-        <section id="experience" ref={sectionRefs.experience}>
-          <Experience />
-        </section>
-
-        <section id="achievements" ref={sectionRefs.achievements}>
-          <Achievements />
-        </section>
-
-        <section id="contact" ref={sectionRefs.contact}>
-          <Contact />
-        </section>
-
-        <Footer />
-      </div>
-    </ThemeContext.Provider>
+    <SoundContext.Provider value={sound}>
+      <ThemeContext.Provider value={themeApi}>
+        <StickerStyles />
+        <NightSky />
+        <BootScreen />
+        <a href="#home" className="skip pixel">Skip to content</a>
+        <MenuBar active={active} />
+        <DesktopIcons />
+        <main className="desktop">
+          <Home />
+        </main>
+        <Taskbar active={active} />
+        <style>{`
+          .desktop { position: relative; min-height: calc(100vh - 44px); padding-bottom: 96px;
+            background-image: radial-gradient(var(--line-soft) 1px, transparent 1px); background-size: 24px 24px; }
+          [data-theme='night'] .desktop { background-image: none; }
+          .skip { position: absolute; left: -9999px; }
+          .skip:focus { left: 8px; top: 8px; z-index: 200; background: var(--window); padding: 8px 12px; border: 1px solid var(--line); }
+        `}</style>
+      </ThemeContext.Provider>
+    </SoundContext.Provider>
   )
 }
