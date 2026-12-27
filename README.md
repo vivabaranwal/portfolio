@@ -1,9 +1,5 @@
 # viva.exe — portfolio of Viva Baranwal
 
-My portfolio, dressed as a small retro computer: classy first, playful second.
-Two themes (Rose Paper by day, Midnight Silk by night), pixel icons, window chrome,
-generated sounds and a few hidden surprises.
-
 **stack:** React, Vite, Tailwind 4, Framer Motion
 
 ### to run it
