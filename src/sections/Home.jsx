@@ -5,22 +5,22 @@ import PixelIcon from '../os/PixelIcon'
 import { Washi, CutOut } from '../os/Stickers'
 import { PROFILE } from '../data/profile'
 import { useSound } from '../hooks/useSound'
-import photo from '../assets/photo1.png'
+import photo from '../assets/photo1.webp'
 
 export default function Home() {
   const { play } = useSound()
   return (
-    <div id="home" className="home-wrap">
-      <Window title="home — viva.exe" icon="computer" className="home-win" labelledBy="home-title" bodyClass="home-body">
+    <div className="home-wrap">
+      <Window id="home" title="home — viva.exe" icon="computer" className="home-win" bodyClass="home-body">
         <div className="home-text">
           <p className="hello"><CutOut word="hi!" label="hi" /> <span className="pixel muted">i'm</span></p>
-          <h1 className="serif home-name" id="home-title-name">{PROFILE.name}</h1>
+          <h1 className="serif home-name">{PROFILE.name}</h1>
           <p className="home-role pixel">{PROFILE.roles.join(' · ')}</p>
           <p className="serif home-tag">building ideas into <em>products</em></p>
           <p className="home-now muted">{PROFILE.now}</p>
           <div className="home-cta">
             <a className="btn btn-primary" href="#projects" onClick={() => play('click')}><PixelIcon name="folder" size={18} /> See my work</a>
-            <a className="btn" href="/resume.pdf" onClick={() => play('click')}><PixelIcon name="note" size={18} /> Resume</a>
+            <a className="btn" href="/Viva_Baranwal_Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={() => play('click')}><PixelIcon name="note" size={18} /> Resume</a>
             <a className="btn" href="#contact" onClick={() => play('click')}><PixelIcon name="chat" size={18} /> Say hi</a>
           </div>
         </div>

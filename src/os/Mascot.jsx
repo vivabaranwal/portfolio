@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTheme } from '../hooks/useTheme'
 import { useSound } from '../hooks/useSound'
 
@@ -31,6 +31,7 @@ export default function Mascot({ size = 64 }) {
   const [blink, setBlink] = useState(false)
   const [awake, setAwake] = useState(false)
   const asleep = theme === 'night' && !awake
+  const pats = useRef([])
 
   useEffect(() => {
     if (asleep) return
@@ -53,7 +54,12 @@ export default function Mascot({ size = 64 }) {
   return (
     <button
       type="button"
-      onClick={() => { setAwake(true); play('achieve') }}
+      onClick={() => {
+        setAwake(true); play('achieve')
+        const now = Date.now()
+        pats.current = [...pats.current.filter(t => now - t < 3000), now]
+        if (pats.current.length >= 5) { pats.current = []; window.dispatchEvent(new Event('vivaos:error')) }
+      }}
       aria-label={asleep ? 'Floppi the mascot is asleep. Click to wake' : 'Floppi the mascot'}
       style={{ background: 'none', border: 0, position: 'relative', padding: 0 }}
     >

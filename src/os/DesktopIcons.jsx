@@ -1,13 +1,15 @@
 import { SECTIONS } from '../data/nav'
 import { useSound } from '../hooks/useSound'
+import { useWindows } from '../hooks/useWindows'
 import PixelIcon from './PixelIcon'
 
 export default function DesktopIcons() {
   const { play } = useSound()
+  const wm = useWindows()
   return (
     <nav className="desk-icons" aria-label="Desktop shortcuts">
       {SECTIONS.filter(s => s.id !== 'home').map(s => (
-        <a key={s.id} href={`#${s.id}`} onMouseEnter={() => play('hover')} onClick={() => play('click')}>
+        <a key={s.id} href={`#${s.id}`} onMouseEnter={() => play('hover')} onClick={e => { e.preventDefault(); play('click'); wm.reveal(s.id) }}>
           <PixelIcon name={s.icon} size={36} />
           <span className="pixel">{s.file}</span>
         </a>

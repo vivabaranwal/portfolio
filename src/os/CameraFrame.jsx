@@ -1,5 +1,5 @@
 // An original decorated compact camera, drawn in SVG + CSS, used as a photo frame.
-export default function CameraFrame({ src, alt, objectPosition = '50% 78%', zoom = 1.9 }) {
+export default function CameraFrame({ src, alt, objectPosition = '50% 78%', zoom = 1.9, fit = 'cover' }) {
   return (
     <figure className="cam">
       <div className="cam-body">
@@ -10,7 +10,7 @@ export default function CameraFrame({ src, alt, objectPosition = '50% 78%', zoom
         <div className="cam-row">
           <div className="cam-screen">
             <img src={src} alt={alt} width="433" height="577" loading="eager" decoding="async"
-              style={{ objectPosition, transform: `scale(${zoom})`, transformOrigin: objectPosition }} />
+              style={{ objectFit: fit, objectPosition, transform: `scale(${zoom})`, transformOrigin: objectPosition }} />
             <span className="cam-rec pixel" aria-hidden="true">● REC</span>
           </div>
           <div className="cam-controls" aria-hidden="true">
@@ -48,7 +48,7 @@ export default function CameraFrame({ src, alt, objectPosition = '50% 78%', zoom
         .cam-screen { position: relative; flex: 1; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; border: 2px solid var(--line);
           background: radial-gradient(120% 90% at 50% 20%, #FFF9FB 0%, #F8E8EF 60%, #EFB8CF 100%); }
         [data-theme='night'] .cam-screen { background: radial-gradient(120% 90% at 50% 20%, #2E2A6B 0%, #1A2459 60%, #0B1030 100%); border-color: var(--silver); }
-        .cam-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .cam-screen img { position: absolute; inset: 0; width: 100%; height: 100%; }
         .cam-rec { position: absolute; top: 6px; left: 8px; font-size: 14px; color: var(--accent); background: color-mix(in srgb, var(--window) 70%, transparent); padding: 0 4px; border-radius: 2px; }
         .cam-controls { width: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
         .cam-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); background: var(--window); box-shadow: inset -1px -1px 0 var(--bevel-lo); }

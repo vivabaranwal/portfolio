@@ -7,7 +7,7 @@ const COLORS = {
   l: 'var(--lilac)', g: 'var(--gold)', s: 'var(--silver)', c: 'var(--cheek)', m: 'var(--accent)',
 }
 
-export const ICONS = {
+const ICONS = {
   heart: [
     '................', '................', '..kkkk....kkkk..', '.kaaaak..kaaaak.',
     'kawwaaakkaaaaaak', 'kawaaaaaaaaaaaak', 'kaaaaaaaaaaaaaak', 'kaaaaaaaaaaaaaak',

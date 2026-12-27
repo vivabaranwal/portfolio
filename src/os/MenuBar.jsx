@@ -1,10 +1,12 @@
 import { SECTIONS } from '../data/nav'
 import { useSound } from '../hooks/useSound'
+import { useWindows } from '../hooks/useWindows'
 import PixelIcon from './PixelIcon'
 import ThemeToggle from './ThemeToggle'
 
 export default function MenuBar({ active }) {
   const { play } = useSound()
+  const wm = useWindows()
   return (
     <nav aria-label="Sections" className="menubar">
       <a href="#home" className="pixel brand" onClick={() => play('click')}>
@@ -14,7 +16,7 @@ export default function MenuBar({ active }) {
         {SECTIONS.map(s => (
           <li key={s.id}>
             <a href={`#${s.id}`} className="pixel" aria-current={active === s.id ? 'true' : undefined}
-              onMouseEnter={() => play('hover')} onClick={() => play('click')}>{s.label}</a>
+              onMouseEnter={() => play('hover')} onClick={e => { e.preventDefault(); play('click'); wm.reveal(s.id) }}>{s.label}</a>
           </li>
         ))}
       </ul>

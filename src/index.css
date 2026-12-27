@@ -186,6 +186,7 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   border-radius: 999px;
   background: var(--chip);
   color: var(--muted);
+  white-space: nowrap;
 }
 
 /* Ruled paper */
