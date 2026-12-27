@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 · VIVA OS</title>
+<link rel="icon" type="image/svg+xml" href="/favicon-day.svg" />
+<style>
+  :root { --desktop:#F8E8EF; --window:#FFF9FB; --titlebar:#EFB8CF; --text:#3B1635; --muted:#75506D; --accent:#A8286A; --line:#3B1635; --shadow:rgba(59,22,53,.14); }
+  @media (prefers-color-scheme: dark) { :root { --desktop:#0B1030; --window:#121A45; --titlebar:#1A2459; --text:#EEF0F8; --muted:#A9AECB; --accent:#B9A2F2; --line:#C9CED9; --shadow:rgba(5,6,11,.6); } }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--desktop); color: var(--text);
+    font: 16px/1.65 Inter, system-ui, sans-serif; background-image: radial-gradient(rgba(127,90,120,.18) 1px, transparent 1px); background-size: 24px 24px; }
+  .win { width: min(440px, 100%); background: var(--window); border: 1px solid var(--line); border-radius: 6px; box-shadow: 4px 4px 0 var(--shadow); overflow: hidden; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: var(--titlebar); border-bottom: 1px solid var(--line); font-family: ui-monospace, monospace; font-size: 15px; }
+  .body { padding: 28px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+  h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; }
+  em { color: var(--accent); }
+  .muted { color: var(--muted); }
+  a { display: inline-block; margin-top: 8px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--accent); color: var(--window);
+    text-decoration: none; font-family: ui-monospace, monospace; box-shadow: inset 2px 2px 0 rgba(255,255,255,.35), 2px 2px 0 var(--shadow); }
+  a:active { transform: translate(2px, 2px); box-shadow: none; }
+  svg { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <main class="win" role="alertdialog" aria-labelledby="t">
+    <div class="bar"><span>Error 404</span><span aria-hidden="true">×</span></div>
+    <div class="body">
+      <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h4v1H2zM10 2h4v1h-4zM1 3h1v1H1zM6 3h1v1H6zM9 3h1v1H9zM14 3h1v1h-1zM0 4h1v4H0zM15 4h1v4h-1zM7 4h2v1H7zM1 8h1v1H1zM14 8h1v1h-1zM2 9h1v1H2zM13 9h1v1h-1zM3 10h1v1H3zM12 10h1v1h-1zM4 11h1v1H4zM11 11h1v1h-1zM5 12h1v1H5zM10 12h1v1h-1zM6 13h1v1H6zM9 13h1v1H9zM7 14h2v1H7z"/></svg>
+      <h1 id="t">This window <em>doesn't</em> exist</h1>
+      <p class="muted">The page you're looking for wandered off. Everything else is still here.</p>
+      <a href="/">↻ Back to VIVA OS</a>
+    </div>
+  </main>
+</body>
+</html>
