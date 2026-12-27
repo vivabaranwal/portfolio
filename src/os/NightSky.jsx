@@ -25,7 +25,7 @@ export default function NightSky() {
           background: radial-gradient(80% 60% at 70% 0%, rgba(109,74,184,.22) 0%, transparent 60%), linear-gradient(180deg, #05060B 0%, #0B1030 55%); }
         .sky-drift { position: absolute; inset: -10% 0 0 0; animation: drift 120s linear infinite; }
         .sky span { position: absolute; background: var(--silver); border-radius: 50%; animation: twinkle ease-in-out infinite alternate; }
-        .moon { position: absolute; top: 72px; right: 8%; width: 56px; height: 56px; filter: drop-shadow(0 0 8px rgba(217,182,106,.35)); }
+        .moon { position: absolute; top: 58px; right: 2.5%; width: 56px; height: 56px; filter: drop-shadow(0 0 8px rgba(217,182,106,.35)); }
         @keyframes twinkle { from { transform: scale(1); } to { transform: scale(.4); opacity: .2; } }
         @keyframes drift { from { transform: translateY(0); } to { transform: translateY(10%); } }
         @media (prefers-reduced-motion: reduce) { .sky-drift, .sky span { animation: none; } }

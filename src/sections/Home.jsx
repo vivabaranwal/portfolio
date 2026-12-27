@@ -44,7 +44,7 @@ export default function Home() {
         @media (max-width: 860px) {
           .home-wrap { padding: 20px 12px 16px; }
           .home-body { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 32px; }
-          .home-photo { order: -1; max-width: 320px; margin: 0 auto; width: 100%; }
+          .home-photo { order: -1; max-width: 280px; margin: 0 auto; width: 100%; }
           .home-cta .btn { flex: 1 1 auto; justify-content: center; }
         }
       `}</style>
