@@ -6,8 +6,6 @@ export const ABOUT_PARAGRAPHS = [
 
 export const STATUS = [
   ['Degree', 'B.Tech CSE, SRMIST (2024–2028)'],
-  ['CGPA', '8.65'],
-  ['Honours CGPA', '9.0'],
   ['Honours', 'High Speed Computing'],
   ['Rank', 'Top 5% of batch'],
   ['Internships', '6'],
